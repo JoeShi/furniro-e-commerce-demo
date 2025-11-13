@@ -46,6 +46,7 @@ This document maps Figma asset URLs to local file paths for reference.
 | `/assets/images/share-7.png` | `9532f812360b02673b349021a24f23d4184b4e15.png` | Share gallery image |
 | `/assets/images/share-8.png` | `784384ee37569bf147f74d2ca44831a4a6ef3ee5.png` | Share gallery image |
 | `/assets/images/share-9.png` | `a4bb28142f4aae4edaceced4645de9ad49216504.png` | Share gallery image |
+| `/assets/images/shop-banner-bg.png` | `1461f3d6ff74c027a1888544144abe4be6e02cbf.png` | Shop and Contact page banner background |
 
 ## Icon Assets Mapping
 
@@ -72,6 +73,17 @@ This document maps Figma asset URLs to local file paths for reference.
 | `/assets/icons/image-76-mask.svg` | `8874c9a4b456adc84724363c048924cd55593d9f.svg` | SVG mask for image composition |
 | `/assets/icons/image-81-mask.svg` | `379c44a99fe7cadfd72b0fb94302d82677f63b9d.svg` | SVG mask for image composition |
 | `/assets/icons/image-83-mask.svg` | `831c2474347e82eab941fac6aaa703697ad834a4.svg` | SVG mask for image composition |
+| `/assets/icons/filter-icon.svg` | `e609f845ca2a431e40c39c8563d29bbaf34fd8dd.svg` | Filter toggle icon in shop page |
+| `/assets/icons/grid-view-icon.svg` | `24ad7f8814746698d9525245f9f01d51daebb4b3.svg` | Grid view icon in shop page |
+| `/assets/icons/list-view-icon.svg` | `76b279c59b151fc02a8f57e225895fcb7ff21c80.svg` | List view icon in shop page |
+| `/assets/icons/arrow-down-alt2.svg` | `1bde1e1f412ee72352b1e4132e8fa497d97fc22f.svg` | Breadcrumb separator arrow |
+| `/assets/icons/trophy-icon.svg` | `7978afcb4d59ee5631a798e44ddc297c4891c79d.svg` | High Quality feature icon |
+| `/assets/icons/guarantee-icon.svg` | `06a367f56b080c50a22cd6c984d2537c71ef50a5.svg` | Warranty Protection feature icon |
+| `/assets/icons/shipping-icon.svg` | `b815d1069afa5bae5dc28aad31354c27b6088d9d.svg` | Free Shipping feature icon |
+| `/assets/icons/customer-support-icon.svg` | `75bddcb481269af433891fd636b6796248dbdc71.svg` | 24/7 Support feature icon |
+| `/assets/icons/location-icon.svg` | `b6bc3e6fc700a4460044237b9284a410e791a5a0.svg` | Address icon in contact page |
+| `/assets/icons/phone-icon.svg` | `26dc0ad2ef28bab7985d0c9468504b4ebeff8983.svg` | Phone icon in contact page |
+| `/assets/icons/clock-icon.svg` | `2f733fd15340727f15948c9a30fcc094a57241e8.svg` | Working time icon in contact page |
 
 ## Component Usage Guide
 

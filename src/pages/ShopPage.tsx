@@ -26,7 +26,7 @@ export const ShopPage = ({ className }: ShopPageProps) => {
   const [filters, setFilters] = useState<FilterOptions>({});
 
   // 背景图片
-  const bannerImage = 'http://localhost:3845/assets/1461f3d6ff74c027a1888544144abe4be6e02cbf.png';
+  const bannerImage = '/assets/images/shop-banner-bg.png';
 
   // 面包屑导航
   const breadcrumbs = [

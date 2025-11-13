@@ -82,6 +82,10 @@ const assets = {
     { url: 'http://localhost:3845/assets/06a367f56b080c50a22cd6c984d2537c71ef50a5.svg', name: 'guarantee-icon.svg' },
     { url: 'http://localhost:3845/assets/b815d1069afa5bae5dc28aad31354c27b6088d9d.svg', name: 'shipping-icon.svg' },
     { url: 'http://localhost:3845/assets/75bddcb481269af433891fd636b6796248dbdc71.svg', name: 'customer-support-icon.svg' },
+    // Contact page icons
+    { url: 'http://localhost:3845/assets/b6bc3e6fc700a4460044237b9284a410e791a5a0.svg', name: 'location-icon.svg' },
+    { url: 'http://localhost:3845/assets/26dc0ad2ef28bab7985d0c9468504b4ebeff8983.svg', name: 'phone-icon.svg' },
+    { url: 'http://localhost:3845/assets/2f733fd15340727f15948c9a30fcc094a57241e8.svg', name: 'clock-icon.svg' },
   ]
 };
 

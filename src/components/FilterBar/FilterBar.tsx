@@ -18,9 +18,9 @@ export const FilterBar = ({
   currentStart,
   currentEnd
 }: FilterBarProps) => {
-  const filterIcon = 'http://localhost:3845/assets/e609f845ca2a431e40c39c8563d29bbaf34fd8dd.svg';
-  const gridIcon = 'http://localhost:3845/assets/24ad7f8814746698d9525245f9f01d51daebb4b3.svg';
-  const listIcon = 'http://localhost:3845/assets/76b279c59b151fc02a8f57e225895fcb7ff21c80.svg';
+  const filterIcon = '/assets/icons/filter-icon.svg';
+  const gridIcon = '/assets/icons/grid-view-icon.svg';
+  const listIcon = '/assets/icons/list-view-icon.svg';
 
   return (
     <div className={styles.filterBar}>

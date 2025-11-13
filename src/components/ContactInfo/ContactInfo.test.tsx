@@ -38,11 +38,11 @@ describe('ContactInfo', () => {
     const icons = container.querySelectorAll('img');
     expect(icons).toHaveLength(3);
     
-    // 验证图标 src 包含预期的资源
+    // 验证图标 src 包含预期的本地资源路径
     const iconSrcs = Array.from(icons).map(img => img.getAttribute('src'));
-    expect(iconSrcs.some(src => src?.includes('b6bc3e6fc700a4460044237b9284a410e791a5a0'))).toBe(true); // location
-    expect(iconSrcs.some(src => src?.includes('26dc0ad2ef28bab7985d0c9468504b4ebeff8983'))).toBe(true); // phone
-    expect(iconSrcs.some(src => src?.includes('2f733fd15340727f15948c9a30fcc094a57241e8'))).toBe(true); // clock
+    expect(iconSrcs.some(src => src?.includes('location-icon.svg'))).toBe(true); // location
+    expect(iconSrcs.some(src => src?.includes('phone-icon.svg'))).toBe(true); // phone
+    expect(iconSrcs.some(src => src?.includes('clock-icon.svg'))).toBe(true); // clock
   });
 
   it('applies correct styling classes', () => {
