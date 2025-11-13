@@ -1,35 +1,41 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useState, useEffect } from 'react';
+import './App.css';
+import { LandingPage } from './pages/LandingPage';
+import { ShopPage } from './pages/ShopPage';
+
+type Page = 'home' | 'shop';
 
 function App() {
-  const [count, setCount] = useState(0)
+  // 使用 URL hash 来管理页面状态
+  const getPageFromHash = (): Page => {
+    const hash = window.location.hash.slice(1);
+    return hash === 'shop' ? 'shop' : 'home';
+  };
 
-  return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+  const [currentPage, setCurrentPage] = useState<Page>(getPageFromHash());
+
+  useEffect(() => {
+    const handleHashChange = () => {
+      setCurrentPage(getPageFromHash());
+    };
+
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
+
+  // 简单的页面切换逻辑
+  // 在实际项目中，应该使用 React Router 等路由库
+  const renderPage = () => {
+    switch (currentPage) {
+      case 'shop':
+        return <ShopPage />;
+      case 'home':
+      default:
+        return <LandingPage />;
+    }
+  };
+
+  return renderPage();
 }
 
-export default App
+export default App;

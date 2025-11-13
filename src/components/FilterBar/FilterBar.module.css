@@ -1,0 +1,150 @@
+.filterBar {
+  background-color: #F9F1E7;
+  height: 100px;
+  display: flex;
+  align-items: center;
+}
+
+.container {
+  max-width: 1440px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 98px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 32px;
+}
+
+.leftSection {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.filterButton {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: none;
+  border: none;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 400;
+  font-size: 20px;
+  color: #000000;
+  cursor: pointer;
+  padding: 0;
+}
+
+.filterButton:hover {
+  opacity: 0.8;
+}
+
+.filterIcon {
+  width: 25px;
+  height: 25px;
+}
+
+.viewToggle {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.viewButton {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.3s ease;
+}
+
+.viewButton:hover,
+.viewButton.active {
+  opacity: 1;
+}
+
+.viewIcon {
+  width: 28px;
+  height: 28px;
+}
+
+.divider {
+  width: 2px;
+  height: 37px;
+  background-color: #9F9F9F;
+}
+
+.results {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  color: #000000;
+  margin: 0;
+}
+
+.rightSection {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.controlLabel {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 400;
+  font-size: 20px;
+  color: #000000;
+}
+
+.select {
+  background-color: #FFFFFF;
+  border: none;
+  padding: 12px 20px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 400;
+  font-size: 20px;
+  color: #9F9F9F;
+  cursor: pointer;
+  min-width: 55px;
+}
+
+.select:focus {
+  outline: 2px solid #B88E2F;
+}
+
+/* 响应式布局：< 768px 时垂直堆叠控件 */
+@media (max-width: 768px) {
+  .filterBar {
+    height: auto;
+    padding: 24px 0;
+  }
+
+  .container {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0 24px;
+  }
+
+  .leftSection {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .rightSection {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .controlLabel {
+    justify-content: space-between;
+  }
+
+  .select {
+    flex: 1;
+  }
+}

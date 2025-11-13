@@ -1,0 +1,190 @@
+/**
+ * Header 组件样式
+ * 
+ * 实现导航栏的布局、间距和交互效果
+ */
+
+.header {
+  background-color: #FFFFFF;
+  width: 100%;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 20px 54px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+/* 品牌区域 */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.logo {
+  width: 50px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.brandName {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 34px;
+  line-height: 1;
+  color: #000000;
+}
+
+/* 导航区域 */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 75px;
+  flex: 1;
+  justify-content: center;
+}
+
+.navLink {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 24px;
+  color: #000000;
+  text-decoration: none;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.navLink:hover {
+  color: #B88E2F;
+}
+
+.navLink:focus {
+  outline: 2px solid #B88E2F;
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.navLink::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: #B88E2F;
+  transition: width 0.3s ease;
+}
+
+.navLink:hover::after {
+  width: 100%;
+}
+
+/* 用户操作区域 */
+.userActions {
+  display: flex;
+  align-items: center;
+  gap: 45px;
+  flex-shrink: 0;
+}
+
+.iconButton {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, opacity 0.3s ease;
+}
+
+.iconButton:hover {
+  transform: translateY(-2px);
+  opacity: 0.7;
+}
+
+.iconButton:active {
+  transform: translateY(0);
+}
+
+.iconButton:focus {
+  outline: 2px solid #B88E2F;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.icon {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+/* 响应式设计 - 平板 */
+@media (max-width: 1024px) {
+  .container {
+    padding: 20px 40px;
+  }
+
+  .nav {
+    gap: 50px;
+  }
+
+  .userActions {
+    gap: 30px;
+  }
+}
+
+/* 响应式设计 - 移动端 */
+@media (max-width: 767px) {
+  .container {
+    padding: 16px 20px;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    order: 1;
+  }
+
+  .userActions {
+    order: 2;
+    gap: 20px;
+  }
+
+  .nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-around;
+    gap: 20px;
+    padding-top: 12px;
+    border-top: 1px solid #D8D8D8;
+  }
+
+  .navLink {
+    font-size: 14px;
+  }
+
+  .brandName {
+    font-size: 24px;
+  }
+
+  .logo {
+    width: 40px;
+    height: 26px;
+  }
+
+  .icon {
+    width: 24px;
+    height: 24px;
+  }
+}

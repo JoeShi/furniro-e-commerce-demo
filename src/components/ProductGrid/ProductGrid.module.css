@@ -1,0 +1,51 @@
+.productGrid {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 99px;
+}
+
+/* 网格视图布局 */
+.productGrid.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  padding-top: 17px;
+  padding-bottom: 17px;
+}
+
+/* 列表视图布局 */
+.productGrid.list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-top: 17px;
+  padding-bottom: 17px;
+}
+
+/* 响应式布局 */
+
+/* < 1024px: 3 列 */
+@media (max-width: 1024px) {
+  .productGrid.grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* < 768px: 2 列 */
+@media (max-width: 768px) {
+  .productGrid {
+    padding: 0 24px;
+  }
+
+  .productGrid.grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+}
+
+/* < 640px: 1 列 */
+@media (max-width: 640px) {
+  .productGrid.grid {
+    grid-template-columns: 1fr;
+  }
+}

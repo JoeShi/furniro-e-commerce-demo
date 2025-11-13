@@ -1,0 +1,107 @@
+.products {
+  padding: 56px 0;
+  background-color: #FFFFFF;
+}
+
+.container {
+  max-width: 1236px;
+  margin: 0 auto;
+  padding: 0 18px;
+}
+
+/* 标题 */
+.title {
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 120%;
+  text-align: center;
+  color: #3A3A3A;
+  margin: 0 0 32px 0;
+}
+
+/* 产品网格 */
+.productGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  margin-bottom: 32px;
+}
+
+/* Show More 按钮容器 */
+.showMoreContainer {
+  display: flex;
+  justify-content: center;
+  margin-top: 32px;
+}
+
+.showMoreBtn {
+  background-color: #FFFFFF;
+  color: #B88E2F;
+  border: 1px solid #B88E2F;
+  padding: 12px 74px;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 150%;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+}
+
+.showMoreBtn:hover {
+  background-color: #B88E2F;
+  color: #FFFFFF;
+  transform: translateY(-2px);
+}
+
+.showMoreBtn:active {
+  transform: translateY(0);
+}
+
+.showMoreBtn:focus {
+  outline: 2px solid #B88E2F;
+  outline-offset: 2px;
+}
+
+/* 响应式设计 - 平板 */
+@media (max-width: 1023px) {
+  .productGrid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .title {
+    font-size: 32px;
+  }
+}
+
+/* 响应式设计 - 移动端 */
+@media (max-width: 767px) {
+  .products {
+    padding: 40px 0;
+  }
+
+  .container {
+    padding: 0 16px;
+  }
+
+  .title {
+    font-size: 28px;
+    margin-bottom: 24px;
+  }
+
+  .productGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .showMoreBtn {
+    padding: 10px 48px;
+    font-size: 14px;
+  }
+}
+
+/* 响应式设计 - 小屏幕移动端 */
+@media (max-width: 480px) {
+  .productGrid {
+    grid-template-columns: 1fr;
+  }
+}

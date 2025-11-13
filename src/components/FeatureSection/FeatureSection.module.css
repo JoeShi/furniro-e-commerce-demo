@@ -1,0 +1,23 @@
+.featureSection {
+  background-color: #FAF3EA;
+  padding: 100px 0;
+}
+
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 53px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 32px;
+}
+
+/* 响应式布局：< 640px 时显示 2x2 网格 */
+@media (max-width: 640px) {
+  .container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+}

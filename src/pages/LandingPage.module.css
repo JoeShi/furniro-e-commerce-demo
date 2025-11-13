@@ -1,0 +1,31 @@
+/**
+ * LandingPage 页面级样式
+ * 
+ * 定义整体页面布局和结构
+ */
+
+.landingPage {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.mainContent {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 确保页面内容从顶部开始，没有额外的边距 */
+.landingPage > * {
+  margin: 0;
+}
+
+/* 响应式布局 - 移动端 */
+@media (max-width: 767px) {
+  .landingPage {
+    overflow-x: hidden;
+  }
+}

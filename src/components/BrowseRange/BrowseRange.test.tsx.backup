@@ -1,0 +1,237 @@
+/**
+ * BrowseRange 组件属性测试
+ * 
+ * 使用 fast-check 进行属性基测试
+ */
+
+import { describe, it, expect } from 'vitest';
+import { render, screen } from '@testing-library/react';
+import fc from 'fast-check';
+import { BrowseRange } from './BrowseRange';
+import { categories } from '../../constants';
+
+/**
+ * Feature: landing-page, Property 3: 类别卡片结构完整性
+ * 验证需求：3.3
+ * 
+ * 属性：对于任意类别卡片，都应该包含图片元素和类别标签文本
+ */
+describe('Property 3: Category card structure integrity', () => {
+  it('should contain image element and category label text for any category card', () => {
+    // 定义类别索引生成器 - 基于实际的类别数量
+    const categoryIndexArbitrary = fc.integer({ min: 0, max: categories.length - 1 });
+
+    fc.assert(
+      fc.property(categoryIndexArbitrary, (categoryIndex) => {
+        // 渲染 BrowseRange 组件
+        const { container, unmount } = render(<BrowseRange />);
+        
+        // 获取对应索引的类别数据
+        const category = categories[categoryIndex];
+        
+        // 验证类别数据存在
+        expect(category).toBeDefined();
+        if (!category) return; // TypeScript 类型守卫
+        
+        // 查找类别卡片 - 通过类别名称查找标题
+        const categoryTitle = screen.getByText(category.name);
+        expect(categoryTitle).toBeInTheDocument();
+        
+        // 获取类别卡片容器（标题的父元素的父元素）
+        const categoryCard = categoryTitle.closest('[class*="categoryCard"]');
+        expect(categoryCard).toBeTruthy();
+        if (!categoryCard) return;
+        
+        // 验证类别卡片包含图片元素
+        const image = categoryCard.querySelector('img');
+        expect(image).toBeTruthy();
+        expect(image).toBeInTheDocument();
+        
+        if (image) {
+          // 验证图片有 src 属性
+          expect(image).toHaveAttribute('src');
+          const src = image.getAttribute('src');
+          expect(src).toBeTruthy();
+          expect(src).toBe(category.image);
+          
+          // 验证图片有 alt 属性（可访问性）
+          expect(image).toHaveAttribute('alt');
+          const alt = image.getAttribute('alt');
+          expect(alt).toBeTruthy();
+          expect(alt).toContain(category.name);
+          
+          // 验证图片有正确的 CSS 类
+          expect(image.className).toContain('categoryImage');
+        }
+        
+        // 验证类别标签文本存在且正确
+        expect(categoryTitle).toBeVisible();
+        expect(categoryTitle.textContent).toBe(category.name);
+        
+        // 验证类别标签是 h3 元素（语义化）
+        expect(categoryTitle.tagName).toBe('H3');
+        
+        // 验证类别标签有正确的 CSS 类
+        expect(categoryTitle.className).toContain('categoryTitle');
+        
+        // 清理
+        unmount();
+      }),
+      { numRuns: 100 } // 运行 100 次迭代
+    );
+  });
+
+  it('should have all required elements for every category card', () => {
+    // 验证所有类别卡片都有完整的结构
+    render(<BrowseRange />);
+    
+    categories.forEach((category) => {
+      // 查找类别标题
+      const categoryTitle = screen.getByText(category.name);
+      expect(categoryTitle).toBeInTheDocument();
+      
+      // 获取类别卡片容器
+      const categoryCard = categoryTitle.closest('[class*="categoryCard"]');
+      expect(categoryCard).toBeTruthy();
+      
+      if (categoryCard) {
+        // 验证包含图片
+        const image = categoryCard.querySelector('img');
+        expect(image).toBeTruthy();
+        expect(image).toBeInTheDocument();
+        
+        // 验证包含标题
+        const title = categoryCard.querySelector('h3');
+        expect(title).toBeTruthy();
+        expect(title).toBeInTheDocument();
+        expect(title?.textContent).toBe(category.name);
+        
+        // 验证图片和标题都有正确的 CSS 类
+        expect(image?.className).toContain('categoryImage');
+        expect(title?.className).toContain('categoryTitle');
+      }
+    });
+  });
+
+  it('should maintain consistent structure across all category cards', () => {
+    // 验证所有类别卡片的结构一致性
+    render(<BrowseRange />);
+    
+    const structures: Array<{ hasImage: boolean; hasTitle: boolean; imageClass: string; titleClass: string }> = [];
+    
+    categories.forEach((category) => {
+      const categoryTitle = screen.getByText(category.name);
+      const categoryCard = categoryTitle.closest('[class*="categoryCard"]');
+      
+      if (categoryCard) {
+        const image = categoryCard.querySelector('img');
+        const title = categoryCard.querySelector('h3');
+        
+        structures.push({
+          hasImage: !!image,
+          hasTitle: !!title,
+          imageClass: image?.className || '',
+          titleClass: title?.className || '',
+        });
+      }
+    });
+    
+    // 验证所有卡片都有相同的结构
+    expect(structures.length).toBe(categories.length);
+    
+    const firstStructure = structures[0];
+    structures.forEach((structure) => {
+      // 所有卡片都应该有图片和标题
+      expect(structure.hasImage).toBe(firstStructure.hasImage);
+      expect(structure.hasTitle).toBe(firstStructure.hasTitle);
+      
+      // 所有卡片的 CSS 类应该一致
+      expect(structure.imageClass).toBe(firstStructure.imageClass);
+      expect(structure.titleClass).toBe(firstStructure.titleClass);
+    });
+  });
+
+  it('should render image before title in DOM order for any category', () => {
+    // 验证图片在标题之前渲染（正确的 DOM 顺序）
+    const categoryIndexArbitrary = fc.integer({ min: 0, max: categories.length - 1 });
+
+    fc.assert(
+      fc.property(categoryIndexArbitrary, (categoryIndex) => {
+        const { container, unmount } = render(<BrowseRange />);
+        
+        const category = categories[categoryIndex];
+        expect(category).toBeDefined();
+        if (!category) return;
+        
+        // 查找类别卡片
+        const categoryTitle = screen.getByText(category.name);
+        const categoryCard = categoryTitle.closest('[class*="categoryCard"]');
+        expect(categoryCard).toBeTruthy();
+        if (!categoryCard) return;
+        
+        // 获取卡片的子元素
+        const children = Array.from(categoryCard.children);
+        
+        // 查找图片包装器和标题的索引
+        const imageWrapperIndex = children.findIndex(child => 
+          child.className.includes('categoryImageWrapper')
+        );
+        const titleIndex = children.findIndex(child => 
+          child.tagName === 'H3'
+        );
+        
+        // 验证图片包装器在标题之前
+        expect(imageWrapperIndex).toBeGreaterThanOrEqual(0);
+        expect(titleIndex).toBeGreaterThan(0);
+        expect(imageWrapperIndex).toBeLessThan(titleIndex);
+        
+        unmount();
+      }),
+      { numRuns: 100 }
+    );
+  });
+
+  it('should have accessible images with proper alt text for any category', () => {
+    // 验证所有类别卡片的图片都有适当的 alt 文本（可访问性）
+    const categoryIndexArbitrary = fc.integer({ min: 0, max: categories.length - 1 });
+
+    fc.assert(
+      fc.property(categoryIndexArbitrary, (categoryIndex) => {
+        const { container, unmount } = render(<BrowseRange />);
+        
+        const category = categories[categoryIndex];
+        expect(category).toBeDefined();
+        if (!category) return;
+        
+        // 查找类别卡片
+        const categoryTitle = screen.getByText(category.name);
+        const categoryCard = categoryTitle.closest('[class*="categoryCard"]');
+        expect(categoryCard).toBeTruthy();
+        if (!categoryCard) return;
+        
+        // 获取图片元素
+        const image = categoryCard.querySelector('img');
+        expect(image).toBeTruthy();
+        if (!image) return;
+        
+        // 验证 alt 文本存在且有意义
+        const alt = image.getAttribute('alt');
+        expect(alt).toBeTruthy();
+        expect(alt).not.toBe('');
+        
+        // alt 文本应该包含类别名称
+        expect(alt).toContain(category.name);
+        
+        // alt 文本应该描述性强（包含 "room" 或 "category"）
+        const altLower = alt?.toLowerCase() || '';
+        expect(
+          altLower.includes('room') || 
+          altLower.includes('category')
+        ).toBe(true);
+        
+        unmount();
+      }),
+      { numRuns: 100 }
+    );
+  });
+});

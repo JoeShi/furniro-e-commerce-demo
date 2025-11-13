@@ -1,0 +1,171 @@
+/**
+ * Hero Component Styles
+ * 
+ * Implements the hero section with background image, content overlay,
+ * and responsive layout according to Figma design.
+ */
+
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: 716px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 58px;
+}
+
+/* Content overlay positioned on the right side with cream background */
+.contentOverlay {
+  background-color: #FFF3E3;
+  padding: 62px 39px 37px 39px;
+  max-width: 643px;
+  border-radius: 10px;
+}
+
+/* "New Arrival" badge */
+.badge {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #333333;
+  margin-bottom: 4px;
+}
+
+/* Main title */
+.title {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 52px;
+  line-height: 65px;
+  color: #B88E2F;
+  margin: 0 0 17px 0;
+}
+
+/* Description text */
+.description {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 24px;
+  color: #333333;
+  margin: 0 0 46px 0;
+}
+
+/* CTA Button */
+.ctaButton {
+  background-color: #B88E2F;
+  color: #FFFFFF;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 24px;
+  text-transform: uppercase;
+  padding: 25px 72px;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.ctaButton:hover {
+  background-color: #a07828;
+  transform: translateY(-2px);
+}
+
+.ctaButton:active {
+  transform: translateY(0);
+}
+
+.ctaButton:focus {
+  outline: 2px solid #B88E2F;
+  outline-offset: 2px;
+}
+
+/* Responsive Design - Tablet */
+@media (max-width: 1023px) {
+  .hero {
+    padding: 0 40px;
+    min-height: 600px;
+  }
+
+  .contentOverlay {
+    max-width: 500px;
+    padding: 50px 30px 30px 30px;
+  }
+
+  .title {
+    font-size: 42px;
+    line-height: 52px;
+  }
+
+  .description {
+    font-size: 16px;
+    line-height: 22px;
+  }
+}
+
+/* Responsive Design - Mobile */
+@media (max-width: 767px) {
+  .hero {
+    justify-content: center;
+    padding: 40px 20px;
+    min-height: 500px;
+  }
+
+  .contentOverlay {
+    max-width: 100%;
+    padding: 40px 24px 32px 24px;
+  }
+
+  .badge {
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 2px;
+  }
+
+  .title {
+    font-size: 32px;
+    line-height: 40px;
+    margin-bottom: 12px;
+  }
+
+  .description {
+    font-size: 14px;
+    line-height: 20px;
+    margin-bottom: 32px;
+  }
+
+  .ctaButton {
+    width: 100%;
+    padding: 20px 40px;
+    font-size: 14px;
+  }
+}
+
+/* Extra small mobile devices */
+@media (max-width: 374px) {
+  .hero {
+    min-height: 450px;
+    padding: 30px 16px;
+  }
+
+  .contentOverlay {
+    padding: 32px 20px 28px 20px;
+  }
+
+  .title {
+    font-size: 28px;
+    line-height: 36px;
+  }
+
+  .description {
+    font-size: 13px;
+    line-height: 18px;
+  }
+}
