@@ -1,0 +1,59 @@
+.contactPage {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main {
+  flex: 1;
+  background-color: #ffffff;
+  padding: 98px 0;
+}
+
+.titleSection {
+  text-align: center;
+  margin-bottom: 119px;
+  padding: 0 20px;
+}
+
+.mainTitle {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 36px;
+  line-height: 54px;
+  color: #000000;
+  margin: 0 0 7px 0;
+}
+
+.subtitle {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+  color: #9f9f9f;
+  max-width: 644px;
+  margin: 0 auto;
+}
+
+
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .main {
+    padding: 60px 0;
+  }
+
+  .titleSection {
+    margin-bottom: 60px;
+  }
+
+  .mainTitle {
+    font-size: 28px;
+    line-height: 42px;
+  }
+
+  .subtitle {
+    font-size: 14px;
+    line-height: 21px;
+  }
+}

@@ -173,6 +173,7 @@ export interface PageBannerProps {
   title: string;
   breadcrumbs: Breadcrumb[];
   backgroundImage: string;
+  logo?: string; // 可选的 logo 图片 URL
 }
 
 /**
@@ -243,4 +244,31 @@ export interface FilterOptions {
     min: number;
     max: number;
   };
+}
+
+/**
+ * 联系表单字段数据
+ */
+export interface ContactFormData {
+  name: string;
+  email: string;
+  subject: string;
+  message: string;
+}
+
+/**
+ * 联系表单验证错误
+ */
+export interface ContactFormErrors {
+  name?: string;
+  email?: string;
+  message?: string;
+}
+
+/**
+ * 联系表单提交状态
+ */
+export interface ContactFormStatus {
+  type: 'success' | 'error' | null;
+  message: string;
 }

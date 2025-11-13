@@ -1,0 +1,85 @@
+.contactInfo {
+  background-color: #ffffff;
+  width: 100%;
+  max-width: 393px;
+  padding: 0;
+}
+
+.section {
+  display: flex;
+  gap: 30px;
+  margin-bottom: 42px;
+}
+
+.section:last-child {
+  margin-bottom: 0;
+}
+
+.iconWrapper {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+
+.content {
+  flex: 1;
+}
+
+.title {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 36px;
+  color: #000000;
+  margin: 0 0 15px 0;
+}
+
+.text {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+  color: #000000;
+  margin: 0;
+}
+
+/* 响应式设计 */
+@media (max-width: 1023px) {
+  .contactInfo {
+    max-width: 100%;
+    margin-bottom: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .section {
+    gap: 20px;
+    margin-bottom: 32px;
+  }
+
+  .iconWrapper {
+    width: 24px;
+    height: 24px;
+  }
+
+  .title {
+    font-size: 20px;
+    line-height: 30px;
+    margin-bottom: 10px;
+  }
+
+  .text {
+    font-size: 14px;
+    line-height: 21px;
+  }
+}

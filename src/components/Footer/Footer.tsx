@@ -58,10 +58,10 @@ const Footer = () => {
           <div className={styles.column}>
             <h4 className={styles.columnTitle}>Links</h4>
             <nav className={styles.linkList}>
-              <a href="/" className={styles.link}>Home</a>
-              <a href="/shop" className={styles.link}>Shop</a>
-              <a href="/about" className={styles.link}>About</a>
-              <a href="/contact" className={styles.link}>Contact</a>
+              <a href="#home" className={styles.link}>Home</a>
+              <a href="#shop" className={styles.link}>Shop</a>
+              <a href="#about" className={styles.link}>About</a>
+              <a href="#contact" className={styles.link}>Contact</a>
             </nav>
           </div>
 

@@ -8,21 +8,30 @@ furniro-e-commerce/
 │   ├── assets/                   # Static assets (images, icons)
 │   │   └── images.ts            # Image asset exports
 │   ├── components/               # React components (feature-based)
-│   │   ├── Header/              # Navigation header
-│   │   ├── Hero/                # Hero banner section
-│   │   ├── BrowseRange/         # Category browsing section
-│   │   ├── Products/            # Product listing section
-│   │   ├── Inspiration/         # Room inspiration carousel
-│   │   ├── ShareSetup/          # Gallery/share section
-│   │   └── Footer/              # Site footer
+│   │   ├── Header/              # Navigation header (shared)
+│   │   ├── Hero/                # Hero banner section (landing page)
+│   │   ├── BrowseRange/         # Category browsing section (landing page)
+│   │   ├── Products/            # Product listing section (landing page)
+│   │   ├── Inspiration/         # Room inspiration carousel (landing page)
+│   │   ├── ShareSetup/          # Gallery/share section (landing page)
+│   │   ├── PageBanner/          # Page header with breadcrumbs (shop page)
+│   │   ├── FilterBar/           # Filter and sort controls (shop page)
+│   │   ├── FilterPanel/         # Slide-out filter panel (shop page)
+│   │   ├── ProductGrid/         # Product grid/list display (shop page)
+│   │   ├── Pagination/          # Page navigation (shop page)
+│   │   ├── FeatureSection/      # Service features section (shop page)
+│   │   ├── FeatureCard/         # Individual feature card (shop page)
+│   │   └── Footer/              # Site footer (shared)
 │   ├── constants/                # Application constants
-│   │   └── products.ts          # Product data
+│   │   ├── products.ts          # Product data
+│   │   └── features.ts          # Feature/service data
 │   ├── pages/                    # Page-level components
-│   │   └── LandingPage.tsx      # Main landing page
+│   │   ├── LandingPage.tsx      # Main landing page
+│   │   └── ShopPage.tsx         # Shop/product browsing page
 │   ├── test/                     # Test setup and utilities
 │   │   └── setup.ts             # Vitest setup file
 │   ├── types/                    # TypeScript type definitions
-│   │   └── index.ts             # Shared types (Product, Category, etc.)
+│   │   └── index.ts             # Shared types (Product, SortOption, ViewMode, FilterOptions, etc.)
 │   ├── App.tsx                   # Root application component
 │   ├── App.css                   # App component styles
 │   ├── main.tsx                  # Application entry point
@@ -61,8 +70,20 @@ Each component follows a consistent pattern:
 - StrictMode is enabled in the root render
 - TypeScript strict mode is enforced
 - ES modules are used throughout (`type: "module"` in package.json)
-- CSS Modules for scoped styling
+- CSS Modules for scoped styling with BEM-like naming
 - Comprehensive test coverage with Vitest
+- State management using React hooks (useState, useMemo, useCallback)
+- Component composition and prop drilling for data flow
+
+## Routing
+
+The application uses a simple hash-based routing approach:
+- `App.tsx` manages page state using URL hash (`#home`, `#shop`)
+- Hash changes trigger page navigation via `hashchange` event
+- Routes:
+  - `/` or `#home` → LandingPage
+  - `#shop` → ShopPage
+- Future enhancement: Migrate to React Router for proper URL-based navigation with history API
 
 ## Build Output
 

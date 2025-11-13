@@ -1,0 +1,195 @@
+.contactForm {
+  background-color: #ffffff;
+  width: 100%;
+  max-width: 635px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.label {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 24px;
+  color: #000000;
+  margin: 0;
+}
+
+.input,
+.textarea {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+  color: #000000;
+  background-color: #ffffff;
+  border: 1px solid #9f9f9f;
+  border-radius: 10px;
+  padding: 25px 30px;
+  width: 100%;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease;
+}
+
+.input {
+  height: 75px;
+}
+
+.textarea {
+  height: 120px;
+  resize: vertical;
+  min-height: 120px;
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: #9f9f9f;
+}
+
+.input:focus,
+.textarea:focus {
+  outline: none;
+  border-color: #b88e2f;
+}
+
+.input.error,
+.textarea.error {
+  border-color: #dc2626;
+}
+
+.errorMessage {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 21px;
+  color: #dc2626;
+  margin: -14px 0 0 0;
+}
+
+.submitButton {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+  color: #ffffff;
+  background-color: #b88e2f;
+  border: 1px solid #b88e2f;
+  border-radius: 5px;
+  padding: 14px 0;
+  width: 237px;
+  height: 55px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  align-self: flex-start;
+}
+
+.submitButton:hover {
+  background-color: #a07828;
+  border-color: #a07828;
+}
+
+.submitButton:active {
+  background-color: #8f6a24;
+  border-color: #8f6a24;
+}
+
+.submitButton:disabled {
+  background-color: #d4d4d4;
+  border-color: #d4d4d4;
+  cursor: not-allowed;
+}
+
+.successMessage {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+  color: #ffffff;
+  background-color: #10b981;
+  border-radius: 5px;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.closeButton {
+  background: none;
+  border: none;
+  color: #ffffff;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.closeButton:hover {
+  opacity: 0.8;
+}
+
+/* 响应式设计 */
+@media (max-width: 1023px) {
+  .contactForm {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .form {
+    gap: 28px;
+  }
+
+  .formGroup {
+    gap: 18px;
+  }
+
+  .label {
+    font-size: 14px;
+    line-height: 21px;
+  }
+
+  .input,
+  .textarea {
+    font-size: 14px;
+    line-height: 21px;
+    padding: 20px 24px;
+  }
+
+  .input {
+    height: 65px;
+  }
+
+  .textarea {
+    height: 100px;
+    min-height: 100px;
+  }
+
+  .submitButton {
+    width: 100%;
+    max-width: 237px;
+  }
+
+  .successMessage {
+    font-size: 14px;
+    line-height: 21px;
+    padding: 14px 16px;
+  }
+}

@@ -2,14 +2,17 @@ import { useState, useEffect } from 'react';
 import './App.css';
 import { LandingPage } from './pages/LandingPage';
 import { ShopPage } from './pages/ShopPage';
+import { ContactPage } from './pages/ContactPage';
 
-type Page = 'home' | 'shop';
+type Page = 'home' | 'shop' | 'contact';
 
 function App() {
   // 使用 URL hash 来管理页面状态
   const getPageFromHash = (): Page => {
     const hash = window.location.hash.slice(1);
-    return hash === 'shop' ? 'shop' : 'home';
+    if (hash === 'shop') return 'shop';
+    if (hash === 'contact') return 'contact';
+    return 'home';
   };
 
   const [currentPage, setCurrentPage] = useState<Page>(getPageFromHash());
@@ -29,6 +32,8 @@ function App() {
     switch (currentPage) {
       case 'shop':
         return <ShopPage />;
+      case 'contact':
+        return <ContactPage />;
       case 'home':
       default:
         return <LandingPage />;

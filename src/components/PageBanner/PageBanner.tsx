@@ -6,7 +6,7 @@ import styles from './PageBanner.module.css';
  * 
  * 显示页面标题和面包屑导航
  */
-export const PageBanner = ({ title, breadcrumbs, backgroundImage }: PageBannerProps) => {
+export const PageBanner = ({ title, breadcrumbs, backgroundImage, logo }: PageBannerProps) => {
   const arrowIcon = 'http://localhost:3845/assets/1bde1e1f412ee72352b1e4132e8fa497d97fc22f.svg';
 
   return (
@@ -18,6 +18,9 @@ export const PageBanner = ({ title, breadcrumbs, backgroundImage }: PageBannerPr
 
       {/* 内容层 */}
       <div className={styles.content}>
+        {logo && (
+          <img src={logo} alt="" className={styles.logo} />
+        )}
         <h1 className={styles.title}>{title}</h1>
         
         {/* 面包屑导航 */}

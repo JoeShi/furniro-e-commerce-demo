@@ -135,3 +135,40 @@ Kiro 输出
    - Figma MCP
    - Chrome DevTools
 ```
+
+## Step 4. 完成 Contact 页面
+
+```
+通过 Figma 来生成这个网站的 Contact 模块。如果有不清楚的地方，请你向我主动提问。
+
+### 任务要求
+
+1. **获取设计**：
+   - 使用 Figma MCP 工具获取当前选中的 Figma 节点设计
+   - 提取设计中的所有组件、样式、布局信息
+   - 获取设计截图用于对比验证
+
+2. **分析设计**：
+   - 识别 landing page 的所有 sections（hero、features、products、footer 等）
+   - 分析响应式布局需求
+   - 确定交互功能和动画效果
+   - 提取设计系统（颜色、字体、间距等）
+
+3. **实现要求**：
+   - 严格按照 Figma 设计还原 UI
+   - 使用 TypeScript 确保类型安全
+   - 组件化开发，保持代码可维护性
+   - 实现响应式设计
+   - 优化性能和加载速度
+
+4. **验证流程**：
+   - 开发过程中使用 Chrome DevTools 实时验证
+   - 对比 Figma 设计稿和实际实现的视觉差异
+   - 验证响应式布局在不同屏幕尺寸下的表现
+   - 检查交互功能和动画效果
+
+5. **工具**：
+   - Figma MCP
+   - Chrome DevTools
+```
+
