@@ -1,11 +1,15 @@
 import { useState, useEffect, useRef } from 'react';
 import type { ContactFormData, ContactFormErrors, ContactFormStatus } from '../../types';
+import { useRateLimit } from '../../hooks/useRateLimit';
+import { sanitizeName, sanitizeEmail, sanitizeSubject, sanitizeMessage } from '../../utils/sanitization';
+import { isValidEmail, isValidName, isValidMessage, isValidSubject, containsMaliciousContent } from '../../utils/validation';
+import { logger } from '../../utils/logger';
 import styles from './ContactForm.module.css';
 
 /**
  * ContactForm 组件
  * 
- * 用户提交联系消息的交互式表单，带验证功能
+ * 用户提交联系消息的交互式表单，带验证功能和安全保护
  */
 export const ContactForm = () => {
   const [formData, setFormData] = useState<ContactFormData>({
@@ -22,12 +26,33 @@ export const ContactForm = () => {
   });
 
   const timeoutRef = useRef<number | null>(null);
+  
+  // Rate limiting: 3 submissions per minute
+  const { isRateLimited, getTimeUntilReset } = useRateLimit(3, 60000);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
+    
+    // Sanitize input based on field type
+    let sanitizedValue = value;
+    switch (name) {
+      case 'name':
+        sanitizedValue = sanitizeName(value);
+        break;
+      case 'email':
+        sanitizedValue = sanitizeEmail(value);
+        break;
+      case 'subject':
+        sanitizedValue = sanitizeSubject(value);
+        break;
+      case 'message':
+        sanitizedValue = sanitizeMessage(value);
+        break;
+    }
+    
     setFormData(prev => ({
       ...prev,
-      [name]: value
+      [name]: sanitizedValue
     }));
 
     // 清除该字段的错误
@@ -45,31 +70,61 @@ export const ContactForm = () => {
     // 验证姓名
     if (!data.name.trim()) {
       newErrors.name = 'Name is required';
-    } else if (data.name.trim().length < 2) {
-      newErrors.name = 'Name must be at least 2 characters';
+    } else if (!isValidName(data.name)) {
+      newErrors.name = 'Please enter a valid name (2-100 characters, letters only)';
     }
 
-    // 验证邮箱
+    // 验证邮箱 - 使用增强的验证
     if (!data.email.trim()) {
       newErrors.email = 'Email is required';
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
+    } else if (!isValidEmail(data.email)) {
       newErrors.email = 'Please enter a valid email address';
     }
 
     // 验证消息
     if (!data.message.trim()) {
       newErrors.message = 'Message is required';
-    } else if (data.message.trim().length < 10) {
-      newErrors.message = 'Message must be at least 10 characters';
+    } else if (!isValidMessage(data.message)) {
+      newErrors.message = 'Please enter a valid message (10-5000 characters)';
+    } else if (containsMaliciousContent(data.message)) {
+      newErrors.message = 'Message contains invalid content';
+      logger.security('Malicious content detected in form submission', { field: 'message' });
     }
 
-    // 主题字段是可选的，不需要验证
+    // 验证主题（可选）
+    if (data.subject && !isValidSubject(data.subject)) {
+      newErrors.message = 'Subject contains invalid content';
+      logger.security('Invalid subject detected in form submission');
+    }
+
+    // 检查所有字段是否包含恶意内容
+    if (containsMaliciousContent(data.name) || 
+        containsMaliciousContent(data.subject)) {
+      logger.security('Malicious content detected in form submission', { 
+        fields: ['name', 'subject'].filter(field => 
+          containsMaliciousContent(data[field as keyof ContactFormData])
+        )
+      });
+      // 不透露具体哪个字段有问题
+      newErrors.message = 'Form contains invalid content. Please review your input.';
+    }
 
     return newErrors;
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+
+    // 检查速率限制
+    if (isRateLimited()) {
+      const timeRemaining = Math.ceil(getTimeUntilReset() / 1000);
+      setStatus({
+        type: 'error',
+        message: `Too many submissions. Please wait ${timeRemaining} seconds before trying again.`
+      });
+      logger.security('Rate limit exceeded for form submission');
+      return;
+    }
 
     // 验证表单
     const validationErrors = validateForm(formData);
@@ -79,8 +134,13 @@ export const ContactForm = () => {
       return;
     }
 
-    // 表单验证通过，显示成功消息
-    console.log('Form submitted:', formData);
+    // 表单验证通过，记录日志（仅开发环境）
+    logger.debug('Form submitted successfully', {
+      name: formData.name,
+      email: formData.email,
+      hasSubject: !!formData.subject,
+      messageLength: formData.message.length
+    });
     
     setStatus({
       type: 'success',

@@ -160,4 +160,112 @@ describe('ContactForm', () => {
       expect(screen.queryByText('Name is required')).not.toBeInTheDocument();
     });
   });
+
+  describe('Security Features', () => {
+    it('should sanitize input by removing angle brackets', async () => {
+      const user = userEvent.setup();
+      render(<ContactForm />);
+      
+      const nameInput = screen.getByLabelText('Your name') as HTMLInputElement;
+      await user.type(nameInput, '<script>alert("xss")</script>');
+      
+      // Angle brackets should be removed
+      expect(nameInput.value).not.toContain('<');
+      expect(nameInput.value).not.toContain('>');
+    });
+
+    it('should validate email with enhanced RFC 5322 compliant regex', async () => {
+      const user = userEvent.setup();
+      render(<ContactForm />);
+      
+      const emailInput = screen.getByLabelText('Email address');
+      const messageInput = screen.getByLabelText('Message');
+      const submitButton = screen.getByRole('button', { name: 'Submit' });
+      
+      // Fill other required fields
+      await user.type(screen.getByLabelText('Your name'), 'John Doe');
+      await user.type(messageInput, 'This is a test message with enough length');
+      
+      // Try invalid email
+      await user.type(emailInput, 'invalid-email');
+      await user.click(submitButton);
+      
+      expect(await screen.findByText('Please enter a valid email address')).toBeInTheDocument();
+    });
+
+    it('should prevent malicious content in message field', async () => {
+      const user = userEvent.setup();
+      render(<ContactForm />);
+      
+      const nameInput = screen.getByLabelText('Your name');
+      const emailInput = screen.getByLabelText('Email address');
+      const messageInput = screen.getByLabelText('Message');
+      const submitButton = screen.getByRole('button', { name: 'Submit' });
+      
+      await user.type(nameInput, 'John Doe');
+      await user.type(emailInput, 'john@example.com');
+      await user.type(messageInput, '<script>alert("xss")</script>');
+      await user.click(submitButton);
+      
+      // Should show error for malicious content
+      expect(await screen.findByText(/invalid content/i)).toBeInTheDocument();
+    });
+
+    it('should enforce rate limiting on form submissions', async () => {
+      const user = userEvent.setup();
+      render(<ContactForm />);
+      
+      const nameInput = screen.getByLabelText('Your name');
+      const emailInput = screen.getByLabelText('Email address');
+      const messageInput = screen.getByLabelText('Message');
+      const submitButton = screen.getByRole('button', { name: 'Submit' });
+      
+      // Fill form with valid data
+      const fillForm = async () => {
+        await user.clear(nameInput);
+        await user.clear(emailInput);
+        await user.clear(messageInput);
+        await user.type(nameInput, 'John Doe');
+        await user.type(emailInput, 'john@example.com');
+        await user.type(messageInput, 'This is a valid test message');
+      };
+      
+      // Submit 3 times (should succeed)
+      await fillForm();
+      await user.click(submitButton);
+      expect(await screen.findByText(/Thank you for contacting us/i)).toBeInTheDocument();
+      
+      await fillForm();
+      await user.click(submitButton);
+      
+      await fillForm();
+      await user.click(submitButton);
+      
+      // 4th submission should be rate limited
+      await fillForm();
+      await user.click(submitButton);
+      
+      expect(await screen.findByText(/Too many submissions/i)).toBeInTheDocument();
+    });
+
+    it('should convert email to lowercase', async () => {
+      const user = userEvent.setup();
+      render(<ContactForm />);
+      
+      const emailInput = screen.getByLabelText('Email address') as HTMLInputElement;
+      await user.type(emailInput, 'TEST@EXAMPLE.COM');
+      
+      expect(emailInput.value).toBe('test@example.com');
+    });
+
+    it('should remove numbers from name field', async () => {
+      const user = userEvent.setup();
+      render(<ContactForm />);
+      
+      const nameInput = screen.getByLabelText('Your name') as HTMLInputElement;
+      await user.type(nameInput, 'John123Doe456');
+      
+      expect(nameInput.value).not.toMatch(/\d/);
+    });
+  });
 });
