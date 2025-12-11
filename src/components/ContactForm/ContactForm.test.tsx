@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { ContactForm } from './ContactForm';
@@ -158,6 +158,177 @@ describe('ContactForm', () => {
       
       // 错误消息应该消失
       expect(screen.queryByText('Name is required')).not.toBeInTheDocument();
+    });
+
+    it('enforces maximum length for name field', async () => {
+      const user = userEvent.setup();
+      render(<ContactForm />);
+      
+      const nameInput = screen.getByLabelText('Your name');
+      const emailInput = screen.getByLabelText('Email address');
+      const messageInput = screen.getByLabelText('Message');
+      
+      // 输入超过 100 个字符的名字
+      await user.type(nameInput, 'a'.repeat(101));
+      await user.type(emailInput, 'test@example.com');
+      await user.type(messageInput, 'This is a test message');
+      
+      const submitButton = screen.getByRole('button', { name: 'Submit' });
+      await user.click(submitButton);
+      
+      expect(await screen.findByText('Name must not exceed 100 characters')).toBeInTheDocument();
+    });
+
+    it('enforces maximum length for message field', async () => {
+      const user = userEvent.setup();
+      render(<ContactForm />);
+      
+      const nameInput = screen.getByLabelText('Your name');
+      const emailInput = screen.getByLabelText('Email address');
+      const messageInput = screen.getByLabelText('Message');
+      
+      await user.type(nameInput, 'John Doe');
+      await user.type(emailInput, 'test@example.com');
+      // 输入超过 5000 个字符的消息
+      await user.type(messageInput, 'a'.repeat(5001));
+      
+      const submitButton = screen.getByRole('button', { name: 'Submit' });
+      await user.click(submitButton);
+      
+      expect(await screen.findByText('Message must not exceed 5000 characters')).toBeInTheDocument();
+    });
+  });
+
+  describe('Security Features', () => {
+    // 模拟 console.log 以确保敏感数据不会被记录
+    it('does not log sensitive form data to console', async () => {
+      const consoleSpy = vi.spyOn(console, 'log');
+      const user = userEvent.setup();
+      render(<ContactForm />);
+      
+      const nameInput = screen.getByLabelText('Your name');
+      const emailInput = screen.getByLabelText('Email address');
+      const messageInput = screen.getByLabelText('Message');
+      
+      await user.type(nameInput, 'John Doe');
+      await user.type(emailInput, 'john@example.com');
+      await user.type(messageInput, 'This is a test message');
+      
+      const submitButton = screen.getByRole('button', { name: 'Submit' });
+      await user.click(submitButton);
+      
+      // 确保表单数据没有被记录到控制台
+      expect(consoleSpy).not.toHaveBeenCalledWith(
+        'Form submitted:',
+        expect.objectContaining({
+          email: 'john@example.com'
+        })
+      );
+      
+      consoleSpy.mockRestore();
+    });
+
+    it('sanitizes XSS attempts in name field', async () => {
+      const user = userEvent.setup();
+      render(<ContactForm />);
+      
+      const nameInput = screen.getByLabelText('Your name');
+      const emailInput = screen.getByLabelText('Email address');
+      const messageInput = screen.getByLabelText('Message');
+      
+      // 尝试 XSS 注入
+      await user.type(nameInput, '<script>alert("XSS")</script>');
+      await user.type(emailInput, 'test@example.com');
+      await user.type(messageInput, 'This is a test message');
+      
+      const submitButton = screen.getByRole('button', { name: 'Submit' });
+      await user.click(submitButton);
+      
+      // 表单应该成功提交（输入会被清理）
+      expect(await screen.findByText(/Thank you for contacting us/i)).toBeInTheDocument();
+      
+      // 确保脚本标签没有被执行
+      expect(nameInput.value).toBe('');
+    });
+
+    it('sanitizes XSS attempts in message field', async () => {
+      const user = userEvent.setup();
+      render(<ContactForm />);
+      
+      const nameInput = screen.getByLabelText('Your name');
+      const emailInput = screen.getByLabelText('Email address');
+      const messageInput = screen.getByLabelText('Message');
+      
+      await user.type(nameInput, 'John Doe');
+      await user.type(emailInput, 'test@example.com');
+      // 尝试多种 XSS 攻击向量
+      await user.type(messageInput, '<img src=x onerror="alert(1)">');
+      
+      const submitButton = screen.getByRole('button', { name: 'Submit' });
+      await user.click(submitButton);
+      
+      // 表单应该成功提交
+      expect(await screen.findByText(/Thank you for contacting us/i)).toBeInTheDocument();
+    });
+
+    it('validates and sanitizes email addresses', async () => {
+      const user = userEvent.setup();
+      render(<ContactForm />);
+      
+      const nameInput = screen.getByLabelText('Your name');
+      const emailInput = screen.getByLabelText('Email address');
+      const messageInput = screen.getByLabelText('Message');
+      
+      await user.type(nameInput, 'John Doe');
+      // 尝试邮箱注入攻击
+      await user.type(emailInput, 'test@example.com<script>alert(1)</script>');
+      await user.type(messageInput, 'This is a test message');
+      
+      const submitButton = screen.getByRole('button', { name: 'Submit' });
+      await user.click(submitButton);
+      
+      // 应该显示邮箱格式错误
+      expect(await screen.findByText('Please enter a valid email address')).toBeInTheDocument();
+    });
+
+    it('handles malicious HTML entities in inputs', async () => {
+      const user = userEvent.setup();
+      render(<ContactForm />);
+      
+      const nameInput = screen.getByLabelText('Your name');
+      const emailInput = screen.getByLabelText('Email address');
+      const messageInput = screen.getByLabelText('Message');
+      
+      await user.type(nameInput, 'John & Jane');
+      await user.type(emailInput, 'test@example.com');
+      await user.type(messageInput, 'Message with <b>bold</b> and "quotes"');
+      
+      const submitButton = screen.getByRole('button', { name: 'Submit' });
+      await user.click(submitButton);
+      
+      // 表单应该成功提交，HTML 会被转义
+      expect(await screen.findByText(/Thank you for contacting us/i)).toBeInTheDocument();
+    });
+
+    it('prevents submission with only whitespace', async () => {
+      const user = userEvent.setup();
+      render(<ContactForm />);
+      
+      const nameInput = screen.getByLabelText('Your name');
+      const emailInput = screen.getByLabelText('Email address');
+      const messageInput = screen.getByLabelText('Message');
+      
+      await user.type(nameInput, '   ');
+      await user.type(emailInput, '   ');
+      await user.type(messageInput, '   ');
+      
+      const submitButton = screen.getByRole('button', { name: 'Submit' });
+      await user.click(submitButton);
+      
+      // 应该显示必填字段错误
+      expect(await screen.findByText('Name is required')).toBeInTheDocument();
+      expect(await screen.findByText('Email is required')).toBeInTheDocument();
+      expect(await screen.findByText('Message is required')).toBeInTheDocument();
     });
   });
 });

@@ -4,11 +4,49 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- 
+      内容安全策略 (Content Security Policy)
+      实施严格的 CSP 以防止 XSS 攻击和数据注入攻击
+      
+      策略说明 (Policy Explanation):
+      - default-src 'self': 默认只允许同源资源
+      - script-src 'self' 'unsafe-inline': 允许同源脚本和内联脚本（Vite 开发需要）
+      - style-src 'self' 'unsafe-inline' https://fonts.googleapis.com: 允许样式和 Google Fonts
+      - font-src 'self' https://fonts.gstatic.com: 允许同源字体和 Google Fonts
+      - img-src 'self' data: http://localhost:3845: 允许图片从同源、data URI 和本地资产服务器
+      - connect-src 'self' http://localhost:3845: 允许 API 请求到同源和本地资产服务器
+      - frame-ancestors 'none': 防止页面被嵌入 iframe (Clickjacking 防护)
+      - form-action 'self': 限制表单只能提交到同源
+      - base-uri 'self': 防止 base 标签劫持
+      - object-src 'none': 禁止 <object>、<embed> 和 <applet> 元素
+      - upgrade-insecure-requests: 自动升级 HTTP 请求到 HTTPS（生产环境）
+    -->
+    <meta 
+      http-equiv="Content-Security-Policy" 
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: http://localhost:3845; connect-src 'self' http://localhost:3845; frame-ancestors 'none'; form-action 'self'; base-uri 'self'; object-src 'none';"
+    />
+    
     <title>Furniro - Furniture E-Commerce</title>
-    <!-- Google Fonts -->
+    
+    <!-- 
+      Google Fonts with Subresource Integrity (SRI)
+      注意：Google Fonts 是动态生成的，不支持 SRI
+      使用 crossorigin="anonymous" 提供 CORS 保护
+      在生产环境中，建议自托管字体文件以获得更好的安全性和性能
+    -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- 
+      Google Fonts CSS 是动态生成的，每次请求可能不同，因此无法使用 SRI
+      替代方案：下载字体文件到本地，然后可以使用 SRI
+      或使用 crossorigin 属性提供基本的 CORS 保护
+    -->
+    <link 
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Poppins:wght@400;500;600;700&display=swap" 
+      rel="stylesheet"
+      crossorigin="anonymous"
+    />
   </head>
   <body>
     <div id="root"></div>

@@ -11,6 +11,22 @@
 - **React Testing Library 16.3** - React 组件测试工具
 - **ESLint 9** - 代码质量检查
 
+## 🔒 安全特性
+
+本应用遵循 OWASP Top 10 安全指南和深度防御策略，实现了以下安全措施：
+
+- ✅ **内容安全策略 (CSP)** - 防止 XSS 攻击和数据注入
+- ✅ **安全响应头** - X-Frame-Options, X-Content-Type-Options, X-XSS-Protection 等
+- ✅ **输入清理和验证** - 所有用户输入经过 HTML 实体编码和验证
+- ✅ **敏感数据保护** - 无敏感信息日志记录
+- ✅ **长度限制** - 防止 DoS 攻击
+- ✅ **严格的邮箱验证** - 防止邮箱头注入攻击
+
+**详细文档**:
+- 📖 [完整安全文档](./SECURITY.md)
+- 🚀 [快速参考指南](./docs/SECURITY_QUICK_REFERENCE.md)
+- ✅ [验证指南](./SECURITY_VALIDATION.md)
+
 ## 快速开始
 
 ### 安装依赖
@@ -54,6 +70,20 @@ npm run test:ui
 
 # 单次运行测试（CI 模式）
 npm run test:run
+
+# 运行安全测试
+npm test security.test.ts
+npm test ContactForm.test.tsx
+```
+
+### 安全审计
+
+```bash
+# 检查依赖漏洞
+npm audit
+
+# 自动修复可修复的漏洞
+npm audit fix
 ```
 
 ### 代码检查
@@ -74,15 +104,20 @@ furniro-e-commerce/
 │   │   ├── Products/       # 产品列表区域
 │   │   ├── Inspiration/    # 灵感轮播区域
 │   │   ├── ShareSetup/     # 画廊/分享区域
+│   │   ├── ContactForm/    # 联系表单（带安全防护）
 │   │   └── Footer/         # 页脚
 │   ├── pages/              # 页面级组件
 │   ├── constants/          # 应用常量和数据
 │   ├── types/              # TypeScript 类型定义
+│   ├── utils/              # 工具函数（包括安全工具）
 │   ├── assets/             # 静态资源
 │   └── test/               # 测试配置和工具
 ├── public/                 # 公共静态资源
 │   └── assets/            # Figma 下载的资源
 ├── scripts/               # 构建和工具脚本
+├── docs/                  # 项目文档
+├── SECURITY.md            # 安全文档
+├── SECURITY_VALIDATION.md # 安全验证指南
 └── dist/                  # 生产构建输出（自动生成）
 ```
 
@@ -105,7 +140,18 @@ furniro-e-commerce/
 
 ### 测试覆盖
 
-所有组件都有完整的测试覆盖，使用 Vitest 和 React Testing Library。
+所有组件都有完整的测试覆盖，使用 Vitest 和 React Testing Library，包括：
+
+- 单元测试 - 所有组件和工具函数
+- 集成测试 - 页面级组件交互
+- 安全测试 - XSS 防护、输入验证、敏感数据保护
+
+**安全测试覆盖**:
+- ✅ HTML 实体编码测试（20+ 测试用例）
+- ✅ XSS 攻击向量测试
+- ✅ 输入清理和验证测试
+- ✅ 表单数据清理测试
+- ✅ 敏感数据不泄露测试
 
 ## 组件规范
 
