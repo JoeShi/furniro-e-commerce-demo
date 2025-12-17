@@ -1,0 +1,47 @@
+Furniro 电商平台技术文档 - 文件清单
+==========================================
+
+创建时间: 2025-12-17
+
+文档结构:
+├── README.md (3.5K) - 文档主索引和快速开始指南
+├── 01-project-overview.md (9.8K) - 项目概述，技术栈和功能特性
+├── 02-architecture.md (18K) - 系统架构，目录结构和数据流设计
+├── 03-components/ - 组件文档目录
+│   ├── pages.md (16K) - 页面组件 (LandingPage, ShopPage, ContactPage)
+│   ├── layout.md (17K) - 布局组件 (Header, Footer, PageBanner)
+│   ├── business.md (19K) - 业务组件 (ProductCard, ProductGrid, FilterPanel, ContactForm)
+│   └── common.md (16K) - 通用组件 (Pagination, FeatureCard, Hero, BrowseRange)
+├── 04-design-system.md (12K) - 设计系统 (色彩，排版，间距，组件样式)
+├── 05-development.md (15K) - 开发指南 (环境配置，编码规范，开发流程)
+├── 06-deployment.md (14K) - 部署指南 (构建流程，部署平台，性能优化)
+├── 07-testing.md (19K) - 测试指南 (测试策略，工具使用，最佳实践)
+└── 08-api.md (19K) - API 规范 (数据结构，接口定义，状态管理)
+
+总计: 12 个文档文件，约 174KB
+
+特点:
+✓ 全部使用中文编写
+✓ 保留技术术语的英文原文 (React, TypeScript, Vite 等)
+✓ 包含丰富的代码示例
+✓ 涵盖完整的开发生命周期
+✓ 提供实用的配置示例
+✓ 详细的组件 API 说明
+✓ 清晰的导航结构
+
+主要内容覆盖:
+- 项目介绍和技术栈说明
+- 完整的架构设计文档
+- 所有组件的详细说明和使用示例
+- 统一的设计系统规范
+- 开发环境配置和编码规范
+- 多平台部署指南
+- 完整的测试策略和示例
+- 数据结构和 API 接口规范
+
+适用读者:
+- 项目新成员快速上手
+- 开发人员日常参考
+- 架构师了解系统设计
+- 测试人员编写测试
+- 运维人员部署应用
